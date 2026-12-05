@@ -24,3 +24,22 @@ resources:
   limits:
     memory: 128Mi
     # cpu limit left out on purpose — see below
+
+config:
+  PODINFO_UI_MESSAGE: "Hello from Helm"
+  PODINFO_UI_COLOR: "#34577c"
+
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: http
+  initialDelaySeconds: 5
+  periodSeconds: 10
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /readyz
+    port: http
+  periodSeconds: 5
+  failureThreshold: 3
