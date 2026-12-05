@@ -4,3 +4,9 @@ description: A tiny demo chart
 version: 0.1.0          # version of the CHART (bump when templates change)
 appVersion: "1.27"      # version of the APP inside (here: nginx)
 
+
+dependencies:
+  - name: postgresql
+    version: "16.x.x"
+    repository: "oci://registry-1.docker.io/bitnamicharts"
+    condition:  postgresql.enabled

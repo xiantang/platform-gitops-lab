@@ -13,5 +13,11 @@ service:
   type: ClusterIP
   port: 80
 
+postgresql:
+  enabled: true
+  # auth:
+  #   username: app
+    # database: appdb
+
 containerPort: 80     # nginx listens on 80
 
