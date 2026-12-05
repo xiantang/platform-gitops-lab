@@ -14,8 +14,12 @@ service:
   port: 80
 
 postgresql:
-  enabled: true
-  # auth:
+  image:
+    repository: bitnamilegacy/postgresql
+
+global:
+  security:
+    allowInsecureImages: true  # auth:
   #   username: app
     # database: appdb
 

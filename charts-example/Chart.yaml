@@ -7,6 +7,9 @@ appVersion: "1.27"      # version of the APP inside (here: nginx)
 
 dependencies:
   - name: postgresql
-    version: "16.x.x"
+    version: "16.x.x"                                  # a range is allowed here
     repository: "oci://registry-1.docker.io/bitnamicharts"
-    condition:  postgresql.enabled
+    condition: postgresql.enabled
+global:
+  security:
+    allowInsecureImages: true
