@@ -1,5 +1,9 @@
 apiVersion: v2          # apiversion
-name: hello
+name: hellco
 description: A tiny demo chart
 version: 0.1.0          # version of the CHART (bump when templates change)
 appVersion: "1.27"      # version of the APP inside (here: nginx)
+service:
+  type: ClusterIP
+  port: 80
+
