@@ -26,7 +26,7 @@ resources:
     # cpu limit left out on purpose — see below
 
 config:
-  PODINFO_UI_MESSAGE: "Hello from Helm"
+  PODINFO_UI_MESSAGE: "Hello from Helm!!!"
   PODINFO_UI_COLOR: "#34577c"
 
 livenessProbe:
