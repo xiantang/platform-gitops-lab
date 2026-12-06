@@ -1,0 +1,19 @@
+injector:
+  enabled: false          # you'll use External Secrets later, not the injector
+
+server:
+  standalone:
+    enabled: true
+  dataStorage:
+    enabled: true
+    size: 2Gi
+    storageClass: standard   # kind's default StorageClass
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+
+ui:
+  enabled: true
