@@ -1,28 +1,39 @@
-#namespace: my-namespace
-#namePrefix: dev-
-#nameSuffix: "-001"
-#labels:
-#  - pairs: # what this?
-#      app: bingo
-#    includeSelectors: true
-#commonAnnotations:
-#  oncallPager: 800-555-1212
-# resources:
-#   - deployment.yaml
-#   - service.yaml
+namespace: my-namespace
+namePrefix: dev-
+nameSuffix: "-001"
+# labels:
+#   - pairs: # what this?
+#       app: bingo
+#     includeSelectors: true
+# commonAnnotations:
+#   oncallPager: 800-555-1212
+resources:
+  - deployment.yaml
+  - service.yaml
+replacements:
+  - source:
+      kind: Service
+      name: my-nginx
+      fieldPath: metadata.name
+    targets:
+      - select:
+          kind: Deployment
+          name: my-nginx
+        fieldPaths:
+          - spec.template.spec.containers.0.command.2
 # patches:
 #   - path: increase_replicas.yaml
 #   - path: set_memory.yaml
-resources:
-  - deployment.yaml
-patches:
-  - target:
-      group: apps
-      version: v1
-      kind: Deployment
-      name: my-nginx
-    path: patch.yaml
-images:
-  - name: nginx
-    newName: my.image.registry/nginx
-    newTag: "1.4.0"
+# resources:
+#   - deployment.yaml
+# patches:
+#   - target:
+#       group: apps
+#       version: v1
+#       kind: Deployment
+#       name: my-nginx
+#     path: patch.yaml
+# images:
+#   - name: nginx
+#     newName: my.image.registry/nginx
+#     newTag: "1.4.0"
