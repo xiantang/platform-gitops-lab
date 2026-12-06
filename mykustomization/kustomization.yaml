@@ -1,0 +1,28 @@
+resources:
+  - deployment.yaml
+
+configMapGenerator:
+- name: example-configmap-1
+  files:
+  - application.properties
+secretGenerator:
+  - name: example-secret-1
+    files:
+      - password.txt
+  - name: example-secret-2
+    literals:
+      - username=admin
+      - pasword=secret
+#generatorOptions:
+#  disableNameSuffixHash: true
+#  labels:
+#    type: generated
+#  annotations:
+#    note: generated
+#- name: example-configmap-2
+#  envs:
+#  - .env
+#- name: example-configmap-3
+#  literals:
+#    - FOO=BAR
+#    - FOO1=BAR3
