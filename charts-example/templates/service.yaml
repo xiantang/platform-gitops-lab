@@ -10,6 +10,6 @@ spec:
     app: {{ .Release.Name }}-hello        # must match the POD labels
   ports:
     - name: http
-      port: {{ .Values.service.port }}    # port the Service listens on
+      port: {{ .Values.service.port }} 
       targetPort: http                    # named port on the container
       protocol: TCP
