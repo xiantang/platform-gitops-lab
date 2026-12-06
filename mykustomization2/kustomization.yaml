@@ -22,3 +22,7 @@ patches:
       kind: Deployment
       name: my-nginx
     path: patch.yaml
+images:
+  - name: nginx
+    newName: my.image.registry/nginx
+    newTag: "1.4.0"
