@@ -7,9 +7,18 @@
 #    includeSelectors: true
 #commonAnnotations:
 #  oncallPager: 800-555-1212
+# resources:
+#   - deployment.yaml
+#   - service.yaml
+# patches:
+#   - path: increase_replicas.yaml
+#   - path: set_memory.yaml
 resources:
   - deployment.yaml
-  - service.yaml
 patches:
-  - path: increase_replicas.yaml
-  - path: set_memory.yaml
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: my-nginx
+    path: patch.yaml
