@@ -1,11 +1,15 @@
-namespace: my-namespace
-namePrefix: dev-
-nameSuffix: "-001"
-labels:
-  - pairs:
-      app: bingo
-    includeSelectors: true
-commonAnnotations:
-  oncallPager: 800-555-1212
+#namespace: my-namespace
+#namePrefix: dev-
+#nameSuffix: "-001"
+#labels:
+#  - pairs: # what this?
+#      app: bingo
+#    includeSelectors: true
+#commonAnnotations:
+#  oncallPager: 800-555-1212
 resources:
   - deployment.yaml
+  - service.yaml
+patches:
+  - path: increase_replicas.yaml
+  - path: set_memory.yaml
