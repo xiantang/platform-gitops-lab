@@ -1,3 +1,5 @@
 resources:
   - ../base
-namePrefix: dev-
+components:
+  - ../compoments/debug-logging
+  - ../compoments/external_db

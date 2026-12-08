@@ -1,0 +1,9 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: my-nginx
+spec:
+  minAvailable: 2 # always keep at least 2 Pods running
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: my-nginx # must match the POD labels

@@ -1,3 +1,5 @@
 resources:
   - ../base
-namePrefix: prod-
+# namePrefix: prod-
+components:
+  - ../compoments/ha
