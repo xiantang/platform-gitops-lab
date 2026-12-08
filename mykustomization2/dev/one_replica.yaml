@@ -1,0 +1,6 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-nginx # match nginx deployment name
+spec:
+  replicas: 1
