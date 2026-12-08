@@ -7,6 +7,10 @@ resources:
 #   - ../compoments/external_db
 # patches:
 #   - path: one_replica.yaml
+configMapGenerator:
+  - name: example-configmap-1
+    files:
+      - application.properties
 patches:
   - path: resources-patch.yaml
 replicas:
