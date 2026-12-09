@@ -5,3 +5,8 @@ resources:
   - serviceaccount.yaml
   - role.yaml
   - rolebinding.yaml
+  - limitrange.yaml
+  - resourcequota.yaml
+  - networkpolicy-allow-dns.yaml
+  - networkpolicy-allow-web.yaml
+  - networkpolicy-default-deny.yaml

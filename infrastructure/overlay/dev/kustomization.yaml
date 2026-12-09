@@ -5,3 +5,8 @@ namespace: web-app-dev # sets the namespace on every namespaced resource
 resources:
   - ../../base
   - developers-binding.yaml
+patches:
+  - target:
+      kind: NetworkPolicy
+      name: allow-web
+    patch: "- op: replace\n  path: /spec/ingress/0/from\n  value:\n    - namespaceSelector: {}   "

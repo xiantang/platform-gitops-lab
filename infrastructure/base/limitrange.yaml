@@ -1,0 +1,13 @@
+# base/limitrange.yaml — default values for containers that set none
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: defaults
+spec:
+  limits:
+    - type: Container
+      defaultRequest: # used if a container sets no requests
+        cpu: 50m
+        memory: 64Mi
+      default: # used if a container sets no limits
+        memory: 128Mi

@@ -5,3 +5,5 @@ namespace: web-app-prod # sets the namespace on every namespaced resource
 resources:
   - ../../base
   - developers-binding.yaml
+patches:
+  - path: quota-patch.yaml
