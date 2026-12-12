@@ -11,7 +11,7 @@ spec:
   #     group: apps
   #     jsonPointers:
   #       - /spec/replicas
-  project: my-project
+  project: myproject
   source:
     repoURL: https://github.com/xiantang/argocd-example-apps.git
     targetRevision: HEAD
