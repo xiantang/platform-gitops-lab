@@ -11,7 +11,7 @@ spec:
   #       - /spec/replicas
   project: default
   source:
-    repoURL: https://github.com/argoproj/argocd-example-apps.git
+    repoURL: https://github.com/xiantang/argocd-example-apps.git
     targetRevision: HEAD
     path: guestbook
   destination:
@@ -19,6 +19,8 @@ spec:
     namespace: guestbook
   syncPolicy:
     automated:
+      prune: true
+      allowEmpty: true
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
