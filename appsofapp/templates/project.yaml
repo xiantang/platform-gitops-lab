@@ -12,6 +12,7 @@ spec:
       server: https://kubernetes.default.svc
   sourceRepos:
     - https://github.com/xiantang/platform-gitops-lab.git
+    - https://github.com/xiantang/argocd-example-apps.git
     - https://github.com/argoproj/argocd-example-apps.git
   clusterResourceWhitelist:
     - group: ''
