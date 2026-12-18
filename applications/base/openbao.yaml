@@ -13,7 +13,8 @@ spec:
       helm:
         releaseName: openbao
         valueFiles:
-          - platform-services/openbao/values-common.yaml
+          # values means what
+          - $values/platform-services/openbao/values-common.yaml
     - repoURL: https://github.com/xiantang/platform-gitops-lab
       targetRevision: main
       ref: values
