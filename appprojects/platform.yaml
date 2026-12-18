@@ -1,0 +1,22 @@
+# appprojects/platform.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform
+  namespace: argocd
+spec:
+  description: Platform services
+  sourceRepos:
+    - https://openbao.github.io/openbao-helm
+    - https://github.com/<you>/platform-gitops-lab
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: openbao
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace                          # for CreateNamespace=true
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole                        # the chart may create these
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+
