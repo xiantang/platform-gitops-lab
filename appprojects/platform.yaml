@@ -9,14 +9,14 @@ spec:
   sourceRepos:
     - https://openbao.github.io/openbao-helm
     - https://github.com/<you>/platform-gitops-lab
+    - https://github.com/xiantang/platform-gitops-lab
   destinations:
     - server: https://kubernetes.default.svc
       namespace: openbao
   clusterResourceWhitelist:
     - group: ""
-      kind: Namespace                          # for CreateNamespace=true
+      kind: Namespace # for CreateNamespace=true
     - group: rbac.authorization.k8s.io
-      kind: ClusterRole                        # the chart may create these
+      kind: ClusterRole # the chart may create these
     - group: rbac.authorization.k8s.io
       kind: ClusterRoleBinding
-
