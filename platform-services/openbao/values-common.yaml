@@ -6,7 +6,25 @@ server:
   standalone:
     enabled: true
   ha:
-    enabled: false
+    enabled: true
+    replicas: 3
+    raft:
+      enabled: true
+      setNodeId: true # node id = pod name, easier to read
+      config: |
+        ui = true
+        listener "tcp" {
+          tls_disable     = 1          # lab only
+          address         = "[::]:8200"
+          cluster_address = "[::]:8201"
+        }
+        storage "raft" {
+          path = "/openbao/data"       # check the chart's default path
+          retry_join { leader_api_addr = "http://openbao-ha-0.openbao-ha-internal:8200" }
+          retry_join { leader_api_addr = "http://openbao-ha-1.openbao-ha-internal:8200" }
+          retry_join { leader_api_addr = "http://openbao-ha-2.openbao-ha-internal:8200" }
+        }
+        service_registration "kubernetes" {}
   dataStorage:
     enabled: true
     size: 1Gi
