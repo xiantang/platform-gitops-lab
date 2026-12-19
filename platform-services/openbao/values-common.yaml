@@ -3,8 +3,9 @@ injector:
 ui:
   enabled: true
 server:
+  podManagementPolicy: Parallel # start all 3 Pods at once
   standalone:
-    enabled: true
+    enabled: false
   ha:
     enabled: true
     replicas: 3
